@@ -1,0 +1,4 @@
+k8s/tls/tls.key
+*.pem
+.DS_Store
+monitoring/monitoring-manifest.yaml

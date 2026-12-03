@@ -1,0 +1,15 @@
+grafana:
+  adminPassword: CHANGE_ME_BEFORE_INSTALLING
+  service:
+    nodePort: 30300
+    type: NodePort
+prometheus:
+  prometheusSpec:
+    resources:
+      limits:
+        cpu: 500m
+        memory: 512Mi
+      requests:
+        cpu: 100m
+        memory: 256Mi
+    retention: 2d

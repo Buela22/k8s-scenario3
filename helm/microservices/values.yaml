@@ -1,0 +1,33 @@
+services:
+  - name: frontend
+    hpaName: frontend-hpa
+    image: buela22/frontend:v1
+    replicas: 2
+    containerPort: 5000
+
+  - name: product-service
+    hpaName: product-hpa
+    image: buela22/product-service:v1
+    replicas: 2
+    containerPort: 5000
+
+  - name: order-service
+    hpaName: order-hpa
+    image: buela22/order-service:v1
+    replicas: 2
+    containerPort: 5000
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 300m
+    memory: 128Mi
+
+autoscaling:
+  enabled: true
+  minReplicas: 2
+  maxReplicas: 5
+  targetCPUUtilizationPercentage: 60
+  targetMemoryUtilizationPercentage: 75
